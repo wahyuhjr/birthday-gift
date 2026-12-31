@@ -1,6 +1,6 @@
 /**
  * Isi kartu ucapan.
- * Ubah teks di file ini saja — kartu 3D dan tampilan cadangan akan ikut berubah.
+ * Ubah teks di file ini saja — kartu ucapan akan ikut berubah.
  */
 export const greetingCard = {
   coverTitle: "Happy Birthday",
