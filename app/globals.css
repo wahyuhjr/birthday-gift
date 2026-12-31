@@ -1,22 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #140b16;
-  --foreground: #fff4ea;
+  --paper: #f3eee6;
+  --paper-deep: #e9e1d4;
+  --ink: #1c1916;
+  --muted: #6d655c;
+  --line: #ddd3c5;
+  --accent: #8a5346;
+  --card: #faf7f2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-nunito);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-sans);
   --font-serif: var(--font-display);
 }
 
 html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  overflow-anchor: none;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 body {
@@ -25,70 +29,90 @@ body {
 
 .font-serif {
   font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
 }
 
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.9em;
+::selection {
+  background: #e4d2c8;
+  color: var(--ink);
 }
 
-canvas {
-  touch-action: pan-y;
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.kinetic-title {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.18em 0.28em;
-  font-family: var(--font-display), ui-serif, Georgia, serif;
-  font-size: clamp(3.1rem, 11vw, 7.2rem);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  background: linear-gradient(110deg, #fff4ea 0%, #f0d2ae 24%, #e38b9a 48%, #fff7ef 72%, #f6d7b0 100%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 4.2s linear infinite;
+.reveal-line {
+  display: block;
+  overflow: hidden;
 }
 
-.kinetic-word {
-  display: inline-flex;
-  white-space: nowrap;
+.reveal-line > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.kinetic-letter {
-  display: inline-block;
-  animation: letter-wave 2.2s ease-in-out infinite;
+.reveal-line.is-in > span {
+  transform: translateY(0);
 }
 
-.kinetic-title.is-still,
-.kinetic-title.is-still .kinetic-letter {
-  animation: none;
+.photo-frame {
+  overflow: hidden;
+  background: var(--paper-deep);
+  clip-path: inset(12% 0 0 0);
+  transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.split-word {
-  display: inline-block;
-  transform-origin: 50% 100%;
+.photo-frame.is-in {
+  clip-path: inset(0 0 0 0);
 }
 
-@keyframes shimmer {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 220% 50%;
-  }
+.photo-frame img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes letter-wave {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-0.12em);
-  }
+.photo-button:hover .photo-frame img,
+.photo-button:focus-visible .photo-frame img {
+  transform: scale(1.03);
+}
+
+.card-scene {
+  perspective: 1400px;
+}
+
+.card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-inner.is-open {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.message-line {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.message-line.is-in {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,8 +120,14 @@ canvas {
     scroll-behavior: auto;
   }
 
-  .kinetic-title,
-  .kinetic-letter {
-    animation: none;
+  .reveal-line > span,
+  .photo-frame,
+  .photo-frame img,
+  .card-inner,
+  .message-line {
+    transition: none;
+    transform: none;
+    clip-path: none;
+    opacity: 1;
   }
 }
