@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Nunito_Sans } from "next/font/google";
-import { DevControls } from "@/components/ui/DevControls";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import "./globals.css";
 
@@ -29,7 +28,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full bg-[#140b16] font-sans text-[#fff4ea]">
         <SmoothScroll>{children}</SmoothScroll>
-        <DevControls />
       </body>
     </html>
   );

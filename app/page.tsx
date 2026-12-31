@@ -1,15 +1,17 @@
 import { BirthdayCanvasLoader } from "@/components/three/BirthdayCanvasLoader";
-import { HeroOverlay } from "@/components/ui/HeroOverlay";
-import { MemoriesSection } from "@/components/ui/MemoriesSection";
+import { CursorTrail } from "@/components/ui/CursorTrail";
+import { PhotoLightbox } from "@/components/ui/PhotoLightbox";
+import { StoryChrome } from "@/components/ui/StoryChrome";
+import { StorySections } from "@/components/ui/StorySections";
 
 export default function Home() {
   return (
-    <main>
-      <section className="relative h-dvh overflow-hidden">
-        <BirthdayCanvasLoader />
-        <HeroOverlay />
-      </section>
-      <MemoriesSection />
-    </main>
+    <>
+      <BirthdayCanvasLoader />
+      <CursorTrail />
+      <StoryChrome />
+      <StorySections />
+      <PhotoLightbox />
+    </>
   );
 }

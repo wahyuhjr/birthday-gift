@@ -16,6 +16,7 @@ html,
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-anchor: none;
 }
 
 body {
@@ -29,4 +30,14 @@ body {
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.9em;
+}
+
+canvas {
+  touch-action: pan-y;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
