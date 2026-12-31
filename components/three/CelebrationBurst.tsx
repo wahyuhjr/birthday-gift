@@ -6,7 +6,7 @@ import type { InstancedMesh } from "three";
 import { Color, Object3D } from "three";
 import { getExperience } from "@/lib/experience-store";
 
-const COUNT = 36;
+const COUNT = 56;
 const COLORS = ["#f0d2ae", "#e38b9a", "#fff4ea", "#c4546b", "#f6d7b0"];
 
 export function CelebrationBurst() {

@@ -45,17 +45,17 @@ export function CursorTrail() {
       lastY = event.clientY;
       if (Math.hypot(dx, dy) < 2) return;
 
-      for (let i = 0; i < 2; i += 1) {
+      for (let i = 0; i < 3; i += 1) {
         sparks.push({
           x: event.clientX,
           y: event.clientY,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: (Math.random() - 0.5) * 1.4 - 0.3,
+          vx: (Math.random() - 0.5) * 1.8,
+          vy: (Math.random() - 0.5) * 1.8 - 0.35,
           life: 1,
-          hue: 28 + Math.random() * 24,
+          hue: 18 + Math.random() * 36,
         });
       }
-      if (sparks.length > 80) sparks.splice(0, sparks.length - 80);
+      if (sparks.length > 110) sparks.splice(0, sparks.length - 110);
     };
 
     const tick = () => {

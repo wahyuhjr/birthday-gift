@@ -3,22 +3,35 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { easing } from "maath";
 import { getExperience } from "@/lib/experience-store";
-import { storyCue } from "@/lib/scroll-story";
+import { sampleCamera } from "@/lib/scroll-story";
 
 export function CameraRig() {
   const camera = useThree((state) => state.camera);
 
-  useFrame((_, delta) => {
-    const { activeSection, pointerX, pointerY, reducedMotion } = getExperience();
-    const cue = storyCue(activeSection);
-    const parallax = reducedMotion ? 0.15 : 1;
+  useFrame((state, delta) => {
+    const { scroll, pointerX, pointerY, reducedMotion, introReady } = getExperience();
+    const parallax = reducedMotion ? 0.12 : 1;
+    const sampled = sampleCamera(scroll);
+    const t = state.clock.elapsedTime;
+    const sway = reducedMotion || !introReady ? 0 : 1;
+    const swayX = Math.sin(t * 0.32) * 0.14 * sway;
+    const swayY = Math.cos(t * 0.27) * 0.08 * sway;
 
-    const targetX = pointerX * 0.45 * parallax + cue.memories * 0.2;
-    const targetY = 0.35 - pointerY * 0.28 * parallax + cue.wish * 0.15;
-    const targetZ = 8.8 - cue.birthday * 0.7 - cue.wish * 1.1 - cue.gift * 0.8 - cue.card * 0.5;
-
-    easing.damp3(camera.position, [targetX, targetY, targetZ], 0.35, delta);
-    camera.lookAt(pointerX * 0.15 * parallax, 0.15 - pointerY * 0.08 * parallax, 0);
+    easing.damp3(
+      camera.position,
+      [
+        sampled.position[0] + pointerX * 0.42 * parallax + swayX,
+        sampled.position[1] - pointerY * 0.24 * parallax + swayY,
+        sampled.position[2],
+      ],
+      0.42,
+      delta,
+    );
+    camera.lookAt(
+      sampled.look[0] + pointerX * 0.16 * parallax,
+      sampled.look[1] - pointerY * 0.08 * parallax,
+      sampled.look[2],
+    );
   });
 
   return null;

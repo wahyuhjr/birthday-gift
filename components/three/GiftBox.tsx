@@ -16,27 +16,33 @@ export function GiftBox() {
     if (!group.current || !lid.current) return;
     const { activeSection, giftOpen, pointerX, reducedMotion } = getExperience();
     const cue = storyCue(activeSection);
-    const visible = Math.max(cue.intro * 0.7, cue.birthday * 0.35, cue.gift);
-    const bob = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.9) * 0.06;
+    const visible = Math.max(cue.intro * 0.85, cue.birthday * 0.22, cue.gift);
+    const t = state.clock.elapsedTime;
+    const bob = reducedMotion ? 0 : Math.sin(t * 1.15) * 0.1;
+    const entrance = 1 - visible;
 
     easing.damp3(
       group.current.position,
       [
-        pointerX * 0.12,
-        -0.55 + bob + (1 - visible) * -1.4,
-        1.15 + cue.gift * 0.35,
+        pointerX * 0.14 + entrance * 1.8,
+        -0.55 + bob + entrance * -2.2,
+        1.15 + cue.gift * 0.45,
       ],
-      0.35,
+      0.32,
       delta,
     );
     easing.dampE(
       group.current.rotation,
-      [0.04, reducedMotion ? 0.2 : state.clock.elapsedTime * 0.18, 0],
-      0.4,
+      [
+        0.04 + (reducedMotion ? 0 : Math.sin(t * 0.7) * 0.04),
+        reducedMotion ? 0.2 : t * 0.28 + entrance * 1.4,
+        reducedMotion ? 0 : Math.sin(t * 0.9) * 0.05,
+      ],
+      0.35,
       delta,
     );
     group.current.visible = visible > 0.05;
-    group.current.scale.setScalar(0.72 + visible * 0.4 + (hovered ? 0.04 : 0));
+    group.current.scale.setScalar(0.55 + visible * 0.58 + (hovered ? 0.06 : 0));
 
     easing.dampE(
       lid.current.rotation,

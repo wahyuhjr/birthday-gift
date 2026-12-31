@@ -32,9 +32,12 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         if (visible > bestVisible) {
           bestVisible = visible;
           activeSection = section.id;
+          const span = Math.max(1, rect.height - window.innerHeight * 0.15);
+          const sectionProgress = Math.min(1, Math.max(0, -rect.top / span));
+          setExperience({ activeSection, sectionProgress });
         }
       }
-      setExperience({ activeSection });
+      if (bestVisible < 0) setExperience({ activeSection });
     };
 
     lenis.on("scroll", () => {

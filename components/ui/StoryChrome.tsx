@@ -7,13 +7,15 @@ import { MusicToggle } from "@/components/ui/MusicToggle";
 
 export function StoryChrome() {
   const scroll = useExperience((state) => state.scroll);
-  const activeIndex = Math.min(
-    storySections.length - 1,
-    Math.floor(scroll * storySections.length),
+  const activeSection = useExperience((state) => state.activeSection);
+  const introReady = useExperience((state) => state.introReady);
+  const activeIndex = Math.max(
+    0,
+    storySections.findIndex((section) => section.id === activeSection),
   );
 
   return (
-    <>
+    <div className={`transition-opacity duration-700 ${introReady ? "opacity-100" : "opacity-0"}`}>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between px-4 py-4 sm:px-8">
         <div>
           <p className="text-[11px] tracking-[0.32em] text-[#f0d2ae] uppercase">
@@ -46,6 +48,6 @@ export function StoryChrome() {
           />
         ))}
       </nav>
-    </>
+    </div>
   );
 }

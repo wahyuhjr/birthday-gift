@@ -51,23 +51,34 @@ export function GreetingCard() {
 
   useFrame((_, delta) => {
     if (!group.current || !cover.current) return;
-    const { activeSection, cardOpen, pointerX, reducedMotion } = getExperience();
+    const { activeSection, cardOpen, pointerX, pointerY, reducedMotion } = getExperience();
     const cue = storyCue(activeSection);
     group.current.visible = cue.card > 0.02;
     const mobile = window.innerWidth < 768;
     const openShift = cardOpen ? (mobile ? 0.62 : 0.42) : 0;
+    const entrance = 1 - cue.card;
     easing.damp3(
       group.current.position,
       [
-        (mobile ? 0.02 : 1.05) + openShift + pointerX * 0.08,
-        (mobile ? 1.48 : -0.05) + (1 - cue.card) * -1.6,
+        (mobile ? 0.02 : 1.05) + openShift + pointerX * 0.1 + entrance * 2.2,
+        (mobile ? 1.48 : -0.05) + entrance * -1.8,
         1.35,
       ],
-      0.32,
+      0.3,
+      delta,
+    );
+    easing.dampE(
+      group.current.rotation,
+      [
+        reducedMotion ? 0 : pointerY * -0.12,
+        entrance * 0.8 + (reducedMotion ? 0 : pointerX * 0.16),
+        reducedMotion ? 0 : pointerX * -0.04,
+      ],
+      0.28,
       delta,
     );
     const baseScale = mobile ? 0.4 + cue.card * 0.28 : 0.55 + cue.card * 0.5;
-    group.current.scale.setScalar(baseScale * (hovered ? 1.03 : 1));
+    group.current.scale.setScalar(baseScale * (hovered ? 1.05 : 1));
     easing.dampE(
       cover.current.rotation,
       cardOpen ? [0, mobile ? -2.05 : -2.35, 0] : [0, 0, 0],
