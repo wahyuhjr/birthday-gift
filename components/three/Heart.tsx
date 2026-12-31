@@ -36,20 +36,23 @@ export function Heart({
     if (!group.current) return;
     const { scroll, pointerX, reducedMotion } = getExperience();
     const t = state.clock.elapsedTime * speed;
-    const float = reducedMotion ? 0 : Math.sin(t) * 0.12;
+    const float = reducedMotion ? 0 : Math.sin(t) * 0.2;
     group.current.position.set(
-      position[0] + pointerX * 0.12,
-      position[1] + float - scroll * 0.8,
+      position[0] + pointerX * 0.16 + (reducedMotion ? 0 : Math.sin(t * 0.45) * 0.08),
+      position[1] + float - scroll * 0.9,
       position[2],
     );
-    group.current.rotation.z = reducedMotion ? 0 : Math.sin(t * 0.7) * 0.15;
+    group.current.rotation.z = reducedMotion ? 0 : Math.sin(t * 0.7) * 0.22;
+    group.current.rotation.y = reducedMotion ? 0.2 : t * 0.35;
+    const pulse = reducedMotion ? 1 : 1 + Math.sin(t * 1.6) * 0.06;
+    group.current.scale.setScalar(scale * pulse);
   });
 
   return (
     <group ref={group} position={position} scale={scale}>
       <mesh rotation={[0, 0, Math.PI]}>
         <extrudeGeometry args={[shape, { depth: 0.18, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2 }]} />
-        <meshStandardMaterial color={color} roughness={0.35} metalness={0.12} />
+        <meshStandardMaterial color={color} roughness={0.35} metalness={0.12} emissive={color} emissiveIntensity={0.12} />
       </mesh>
     </group>
   );

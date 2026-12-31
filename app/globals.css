@@ -36,8 +36,68 @@ canvas {
   touch-action: pan-y;
 }
 
+.kinetic-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.18em 0.28em;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(3.1rem, 11vw, 7.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  background: linear-gradient(110deg, #fff4ea 0%, #f0d2ae 24%, #e38b9a 48%, #fff7ef 72%, #f6d7b0 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4.2s linear infinite;
+}
+
+.kinetic-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.kinetic-letter {
+  display: inline-block;
+  animation: letter-wave 2.2s ease-in-out infinite;
+}
+
+.kinetic-title.is-still,
+.kinetic-title.is-still .kinetic-letter {
+  animation: none;
+}
+
+.split-word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes letter-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.12em);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .kinetic-title,
+  .kinetic-letter {
+    animation: none;
   }
 }

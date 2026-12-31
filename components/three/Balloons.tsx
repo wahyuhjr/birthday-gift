@@ -29,16 +29,19 @@ function Balloon({
     if (!group.current) return;
     const { scroll, pointerX, poppedBalloons, reducedMotion, activeSection } = getExperience();
     const popped = poppedBalloons.includes(id);
-    const hiddenForCard = activeSection === "kartu" || activeSection === "penutup";
+    const hiddenForCard = activeSection === "kartu";
+    const finaleLift = activeSection === "penutup" ? 1.4 : 0;
     const t = state.clock.elapsedTime;
-    const float = reducedMotion ? 0 : Math.sin(t * 0.8 + position[0]) * 0.16;
+    const float = reducedMotion ? 0 : Math.sin(t * 1.05 + position[0]) * 0.28;
     group.current.visible = !popped && !hiddenForCard;
     group.current.position.set(
-      position[0] + pointerX * 0.28,
-      position[1] + float - scroll * 1.6,
+      position[0] + pointerX * 0.34 + (reducedMotion ? 0 : Math.sin(t * 0.45 + position[1]) * 0.12),
+      position[1] + float - scroll * 1.15 + finaleLift,
       position[2],
     );
-    const target = hovered && !popped ? 1.08 : 1;
+    group.current.rotation.z = reducedMotion ? 0 : Math.sin(t * 0.8 + position[0]) * 0.16;
+    group.current.rotation.y = reducedMotion ? 0 : Math.sin(t * 0.35 + position[2]) * 0.25;
+    const target = hovered && !popped ? 1.12 : 1;
     group.current.scale.setScalar(target);
   });
 

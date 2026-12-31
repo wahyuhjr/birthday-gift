@@ -17,13 +17,20 @@ export function BirthdayCake() {
     if (!group.current) return;
     const { activeSection, candlesBlown, pointerX, reducedMotion } = getExperience();
     const cue = storyCue(activeSection);
+    const entrance = 1 - cue.wish;
     easing.damp3(
       group.current.position,
-      [pointerX * 0.1, -0.85 + (1 - cue.wish) * -1.8, 0.9],
+      [pointerX * 0.12 + entrance * 2.4, -0.85 + entrance * -1.6, 0.9],
+      0.32,
+      delta,
+    );
+    easing.dampE(
+      group.current.rotation,
+      [0, entrance * -0.8 + (reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.4) * 0.08), 0],
       0.35,
       delta,
     );
-    group.current.scale.setScalar(0.2 + cue.wish * 0.9);
+    group.current.scale.setScalar(0.15 + cue.wish * 0.95);
     group.current.visible = cue.wish > 0.02;
 
     flames.current.forEach((flame, index) => {

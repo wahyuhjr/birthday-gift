@@ -23,15 +23,17 @@ npm run lint
 
 Halaman ini disusun sebagai cerita gulir:
 
+Di awal, kado pembuka meledak menjadi partikel, lalu cerita dimulai.
+
 1. **Awal** — pengantar dan langit malam.
-2. **Happy Birthday** — momen ucapan.
+2. **Happy Birthday** — judul besar dengan huruf yang muncul bergelombang dan berkilau.
 3. **Harapan** — kue dan lilin. Ketuk kue atau tombol **Tiup lilin**.
-4. **Kenangan** — foto 3D dan daftar foto. Ketuk foto untuk memperbesar.
+4. **Kenangan** — foto 3D yang terbang ke spiral, plus daftar foto. Ketuk foto untuk memperbesar. Arahkan kursor untuk memiringkan foto.
 5. **Kado** — ketuk kado untuk membukanya dan memunculkan confetti.
 6. **Kartu** — kartu ucapan 3D. Ketuk kartunya atau tombolnya: sampul terbuka, pesan muncul perlahan, lalu ada confetti.
-7. **Penutup** — pesan penutup.
+7. **Penutup** — setelah kartu dibuka, bagian ini menampilkan kembang api dan confetti.
 
-Balon bisa diketuk untuk meletus. Gerakkan mouse untuk parallax dan jejak sparkle. Di ponsel, kemiringan perangkat juga menggeser lapisan 3D jika sensor tersedia.
+Balon bisa diketuk untuk meletus. Gerakkan mouse untuk parallax, tombol magnet, dan jejak sparkle. Ketukan di mana saja memunculkan confetti kecil. Kamera bergeser mengikuti gulir. Di ponsel, kemiringan perangkat juga menggeser lapisan 3D jika sensor tersedia.
 
 ## Library yang dipakai
 
@@ -107,8 +109,8 @@ Setelah disimpan, kartu 3D dan teks cadangan di bagian kartu akan memakai isi ya
 
 ## Performa dan aksesibilitas
 
-- Canvas dibatasi DPR-nya, dan foto 3D baru dimuat saat cerita mendekati bagian kenangan.
-- Jika perangkat meminta `prefers-reduced-motion`, gulir tidak dihaluskan, jejak kursor dimatikan, dan animasi dibuat lebih tenang.
+- Canvas dibatasi DPR-nya, jumlah partikel dikurangi di ponsel, dan foto 3D baru dimuat saat cerita mendekati bagian kenangan.
+- Jika perangkat meminta `prefers-reduced-motion`, gulir tidak dihaluskan, jejak kursor, confetti ketukan, dan kembang api dimatikan, dan animasi dibuat lebih tenang.
 - Tombol lilin, kado, dan kartu tetap bisa dipakai tanpa harus mengenai objek 3D secara tepat.
 
 ## Ide langkah berikutnya

@@ -1,9 +1,11 @@
 export type ExperienceState = {
   scroll: number;
+  sectionProgress: number;
   activeSection: string;
   pointerX: number;
   pointerY: number;
   reducedMotion: boolean;
+  introReady: boolean;
   giftOpen: boolean;
   candlesBlown: boolean;
   cardOpen: boolean;
@@ -16,10 +18,12 @@ const listeners = new Set<() => void>();
 
 let state: ExperienceState = {
   scroll: 0,
+  sectionProgress: 0,
   activeSection: "intro",
   pointerX: 0,
   pointerY: 0,
   reducedMotion: false,
+  introReady: false,
   giftOpen: false,
   candlesBlown: false,
   cardOpen: false,
@@ -65,4 +69,9 @@ export function blowCandles() {
 export function openCard() {
   if (state.cardOpen) return;
   setExperience({ cardOpen: true, burstId: state.burstId + 1 });
+}
+
+export function finishIntro() {
+  if (state.introReady) return;
+  setExperience({ introReady: true });
 }
