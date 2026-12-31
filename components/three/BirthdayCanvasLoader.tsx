@@ -17,7 +17,7 @@ const BirthdayCanvas = dynamic(() => import("@/components/three/BirthdayCanvas")
 
 export function BirthdayCanvasLoader() {
   return (
-    <div className="absolute inset-0">
+    <div className="fixed inset-0 z-0 touch-pan-y">
       <BirthdayCanvas />
     </div>
   );
