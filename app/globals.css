@@ -192,7 +192,9 @@ h1 svg {
   right: 43%;
 }
 .flame {
-  inset: 52% 22% 8% 51%;
+  inset: 49% 20% 6% 51%;
+  border-radius: 24%;
+  touch-action: manipulation;
 }
 .zzz {
   position: absolute;
@@ -470,7 +472,12 @@ dialog button,
   width: 48vw;
 }
 .blow {
-  padding: 14px 25px;
+  touch-action: manipulation;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(100%, 238px);
+  padding: 13px 20px;
   border-radius: 50px;
   margin-top: 30px;
 }
@@ -702,4 +709,26 @@ dialog button,
 .music svg { color: #68418b; }
 @media (hover: hover) {
   .music:hover svg { color: var(--ink); }
+}
+
+.blow span {
+  border-left: 1px solid #ffffff66;
+  padding-left: 14px;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+.wishPrompt.finishing {
+  animation: tuckAway .4s .78s ease-in both;
+}
+.birthdayWish h2, .birthdayWish .date {
+  animation: revealWish .8s ease-out both;
+}
+.birthdayWish .date {
+  animation-delay: .4s;
+}
+@keyframes tuckAway {
+  to {opacity: 0; transform: translateY(6px)}
+}
+@keyframes revealWish {
+  from {opacity: 0; transform: translateY(12px)}
 }

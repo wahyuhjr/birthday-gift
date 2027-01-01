@@ -1,6 +1,6 @@
 # A birthday morning for Annisa
 
-A January 2 birthday gift from Wahyu to Annisa Putri Alamsyah. Scroll to wake the panda, tap a photo, open the letter, and blow out the candles.
+A January 2 birthday gift from Wahyu to Annisa Putri Alamsyah. Scroll to wake the panda, tap a photo, open the letter, and tap the cake or candles three times to reveal the final wish.
 
 ## Run locally
 

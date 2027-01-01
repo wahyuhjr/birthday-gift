@@ -1,4 +1,5 @@
 "use client";
+import { blowsNeeded, greetingDelayMs } from "@/lib/candles";
 import { useStill } from "./useStill";
 import { motion, useSpring, useScroll, useTransform } from "motion/react";
 import { useRef, useState, useEffect } from "react";
@@ -63,9 +64,7 @@ export function Intro() {
           }
         >
           <span>↓</span>{" "}
-          {still || awake
-            ? "Our story"
-            : "Scroll to wake the panda"}
+          {still || awake ? "Our story" : "Scroll to wake the panda"}
         </button>
       </div>
     </section>
@@ -155,36 +154,53 @@ export function Letter() {
 }
 export function Closing() {
   const { ref, progress } = useChapter();
-  const [out, set] = useState(false);
+  const still = useStill();
+  const [blows, setBlows] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const finished = blows === blowsNeeded;
+  function blow() {
+    setBlows((n) => Math.min(n + 1, blowsNeeded));
+  }
+  useEffect(() => {
+    if (!finished || still) return;
+    const timer = window.setTimeout(() => setRevealed(true), greetingDelayMs);
+    return () => window.clearTimeout(timer);
+  }, [finished, still]);
+
   return (
     <section className="closing" ref={ref}>
       <div className="frame">
-        <Stage
-          kind="cake"
-          progress={progress}
-          out={out}
-          blow={() => set(true)}
-        />
-        <div aria-live="polite">
-          {out ? (
-            <>
+        <Stage kind="cake" progress={progress} blows={blows} blow={blow} />
+        <div aria-live="polite" aria-atomic="true">
+          {revealed || (still && finished) ? (
+            <div className="birthdayWish">
               <h2>
                 Happy birthday, my love.
                 <br />
                 <em>I love you.</em>
               </h2>
               <p className="date">January 2</p>
-            </>
+            </div>
           ) : (
-            <>
+            <div className={finished ? "wishPrompt finishing" : "wishPrompt"}>
               <h2>
                 Make a <em>wish</em>
               </h2>
-              <p>Close your eyes for a moment. Ready?</p>
-              <button className="blow" onClick={() => set(true)}>
-                Blow out the candles together
+              <p>Tap the cake or candles three times.</p>
+              <button className="blow" onClick={blow} disabled={finished}>
+                {
+                  [
+                    "Blow together",
+                    "Keep blowing",
+                    "One last puff",
+                    "Candles out",
+                  ][blows]
+                }
+                <span>
+                  {blows} / {blowsNeeded}
+                </span>
               </button>
-            </>
+            </div>
           )}
         </div>
       </div>

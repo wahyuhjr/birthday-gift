@@ -1,5 +1,6 @@
 "use client";
 import { useStill } from "./useStill";
+import { blowsNeeded } from "@/lib/candles";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useInView, type MotionValue } from "motion/react";
@@ -20,15 +21,16 @@ export function Stage({
   kind,
   progress,
   count = 1,
-  out = false,
+  blows = 0,
   blow,
 }: {
   kind: Kind;
   progress: MotionValue<number>;
   count?: number;
-  out?: boolean;
+  blows?: number;
   blow?: () => void;
 }) {
+  const out = blows === blowsNeeded;
   const host = useRef<HTMLDivElement>(null);
   const still = useStill();
   const active = useInView(host);
@@ -55,8 +57,8 @@ export function Stage({
     if (available) requestAnimationFrame(() => setSupported(true));
   }, []);
   useEffect(() => {
-    if (out) act.current.blown = performance.now();
-  }, [out, act]);
+    if (blows) act.current.blown = performance.now();
+  }, [blows, act]);
   useEffect(() => {
     const node = host.current!;
     const update = (p: number) => {
@@ -110,7 +112,7 @@ export function Stage({
           kind={kind}
           act={act}
           active={active}
-          out={out}
+          blows={blows}
           ready={() => setReady(true)}
         />
       )}
@@ -132,7 +134,7 @@ export function Stage({
       {blow && !out && (
         <button
           className="flame"
-          aria-label="Blow out the candles"
+          aria-label={`Blow on the candles, ${blowsNeeded - blows} remaining`}
           onClick={blow}
         />
       )}
