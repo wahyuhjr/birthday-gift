@@ -176,9 +176,9 @@ export function Closing() {
           {revealed || (still && finished) ? (
             <div className="birthdayWish">
               <h2>
-                Happy birthday, my love.
+                Happy birthday,
                 <br />
-                <em>I love you.</em>
+                <em>Annisa Putri Alamsyah</em>
               </h2>
               <p className="date">2 January 2027</p>
             </div>
