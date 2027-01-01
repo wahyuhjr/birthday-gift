@@ -7,7 +7,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Happy Birthday, Annisa · January 2",
+  title: "Happy Birthday, Annisa · 2 January 2027",
   description: "A little birthday letter from Wahyu, tucked away in a bamboo grove.",
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {

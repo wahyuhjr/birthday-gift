@@ -180,7 +180,7 @@ export function Closing() {
                 <br />
                 <em>I love you.</em>
               </h2>
-              <p className="date">January 2</p>
+              <p className="date">2 January 2027</p>
             </div>
           ) : (
             <div className={finished ? "wishPrompt finishing" : "wishPrompt"}>
