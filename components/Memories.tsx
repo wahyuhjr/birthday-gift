@@ -40,14 +40,18 @@ export function Memory({
   return (
     <motion.div
       className="memory"
-      style={still ? {} : { visibility, opacity: value, y, rotate, scale }}
+      style={
+        still
+          ? { visibility: "visible", opacity: 1, transform: "none" }
+          : { visibility, opacity: value, y, rotate, scale }
+      }
     >
       {tags ? (
         <p>{littleThings[index]}</p>
       ) : (
         <>
           <button
-            aria-label={"View photo " + (index + 1)}
+            aria-label={`View photo ${index + 1}: ${photo.alt}`}
             onClick={() => modal.current?.showModal()}
           >
             <Image
@@ -55,10 +59,12 @@ export function Memory({
               src={photo.src}
               width={400}
               height={400}
-              alt={photo.caption}
+              alt={photo.alt}
+              style={{ objectPosition: photo.focus }}
             />
           </button>
           <dialog
+            aria-label={photo.alt}
             data-lenis-prevent
             ref={modal}
             onClick={() => modal.current?.close()}
@@ -69,7 +75,7 @@ export function Memory({
               src={photo.src}
               width={800}
               height={600}
-              alt=""
+              alt={photo.alt}
             />
             <p>{photo.caption}</p>
           </dialog>

@@ -8,7 +8,7 @@ Use Node.js 24. Run `npm ci` and `npm run dev`, then visit http://localhost:3000
 
 ## Personalize the gift
 
-- **Photos** — Replace the six Unsplash samples in `public/photos/` and edit captions in `lib/photos.ts`. Tap a photo to see the full image.
+- **Photos** — Replace the five photos in `public/photos/` and edit captions in `lib/photos.ts`. Tap a photo to see the full image.
 - **Little things** — Edit the four notes in `lib/littleThings.ts`.
 - **Letter** — Change the greeting, paragraphs, and signature in `lib/message.ts`.
 - **Music** — Choose the track in `lib/birthday.ts` and put the MP3 in `public/audio/`. Playback starts automatically where allowed, or on the first tap. Use the top-right button to pause and resume.

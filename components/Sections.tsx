@@ -88,7 +88,8 @@ export function Gallery({ tags = false }: { tags?: boolean }) {
       items.length - 1,
       Math.floor((p + 0.12 / items.length) * items.length),
     );
-    return (((i % columns) + 0.5) / columns - 0.5) * 100;
+    const centerOffset = i >= columns ? (2 * columns - items.length) / 2 : 0;
+    return (((i % columns) + centerOffset + 0.5) / columns - 0.5) * 100;
   });
   const offset = useSpring(position, { stiffness: 190, damping: 25 });
   const x = useTransform(offset, (v) => v + "%");

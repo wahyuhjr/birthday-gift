@@ -240,7 +240,7 @@ h2 + p {
 .line {
   margin-top: 9svh;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   width: min(83vw, 142vh);
   gap: 1.5vw;
   position: relative;
@@ -291,7 +291,7 @@ h2 + p {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  filter: sepia(0.23) saturate(0.65);
+
 }
 .memory > button {
   position: relative;
@@ -313,6 +313,9 @@ dialog::backdrop {
   background: #201329b0;
 }
 dialog img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
   max-height: 64svh;
   object-fit: contain;
   margin: auto;
@@ -557,6 +560,9 @@ dialog button,
   .line:after {
     border-width: 0 10px;
     inset: -6svh -5% -70svh;
+  }
+  .gallery:not(.notes) .memory:nth-child(n + 4) {
+    translate: calc(50% + 1.1vw) 0;
   }
   .notes .line {
     grid-template-columns: repeat(2, 1fr);
