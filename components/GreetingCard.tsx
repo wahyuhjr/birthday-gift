@@ -3,7 +3,7 @@ import { greetingCard as card } from "@/lib/message";
 import { useState, useRef, useLayoutEffect } from "react";
 import { motion, useTransform, type MotionValue } from "motion/react";
 export function GreetingCard({ progress }: { progress: MotionValue<number> }) {
-  const [open, set] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const still = useStill();
   const letter = useRef<HTMLDivElement>(null);
   const [origin, setOrigin] = useState({ x: 0, y: 0, w: 0 });
@@ -42,29 +42,51 @@ export function GreetingCard({ progress }: { progress: MotionValue<number> }) {
     [-7, 4, -5, 3, 0],
   );
   return (
-    <motion.div
-      ref={letter}
-      style={still || open ? {} : { x, y, rotate, scale }}
-      className={"envelope " + (open ? "opened" : "")}
-    >
-      <div className="flap" />
-      <article data-lenis-prevent aria-hidden={!open}>
-        <strong>{card.insideTitle}</strong>
-        {card.message.map((line, i) => (
-          <p style={{ animationDelay: 1 + i * 0.57 + "s" }} key={line}>
-            {line}
-          </p>
-        ))}
-        <strong style={{ animationDelay: "2.8s" }}>{card.signature}</strong>
-      </article>
-      <div className="pocket" />
-      <button
-        aria-expanded={open}
-        aria-label={open ? "Close letter" : "Open letter"}
-        onClick={() => set(!open)}
+    <>
+      <motion.div
+        ref={letter}
+        style={still ? {} : { x, y, rotate, scale }}
+        className="envelope"
       >
-        {open ? "×" : "♥"}
-      </button>
-    </motion.div>
+        <div className="flap" />
+        <div className="pocket" />
+        <button
+          aria-haspopup="dialog"
+          aria-label="Open letter"
+          onClick={() => {
+            const paper = dialog.current!;
+            paper.showModal();
+            paper.scrollTop = 0;
+          }}
+        >
+          ♥
+        </button>
+      </motion.div>
+      <dialog
+        ref={dialog}
+        className="birthdayLetter"
+        aria-labelledby="letter-title"
+        data-lenis-prevent
+      >
+        <button
+          aria-label="Close letter"
+          onClick={() => dialog.current?.close()}
+        >
+          ×
+        </button>
+        <article>
+          <h3 id="letter-title">{card.insideTitle}</h3>
+          {card.message.map((paragraph, i) => (
+            <p
+              key={paragraph}
+              style={{ animationDelay: 0.85 + i * 0.18 + "s" }}
+            >
+              {paragraph}
+            </p>
+          ))}
+          <strong>{card.signature}</strong>
+        </article>
+      </dialog>
+    </>
   );
 }

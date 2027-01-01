@@ -27,7 +27,8 @@ body:after {
 button {
   cursor: pointer;
 }
-button:focus-visible, .music:focus-visible {
+button:focus-visible,
+.music:focus-visible {
   outline: 3px solid var(--violet);
   outline-offset: 4px;
 }
@@ -291,7 +292,6 @@ h2 + p {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-
 }
 .memory > button {
   position: relative;
@@ -320,15 +320,14 @@ dialog img {
   object-fit: contain;
   margin: auto;
 }
-dialog p,
+.memory dialog p,
 .notes .memory {
   font: 500 clamp(21px, 2vw, 34px)/1.1 var(--pen);
 }
-dialog p {
+.memory dialog p {
   padding: 20px 5px 8px;
 }
-dialog button,
-.opened button {
+dialog button {
   position: absolute;
   right: 5px;
   top: 5px;
@@ -398,7 +397,7 @@ dialog button,
   background: #d2b3eb;
   clip-path: polygon(0 100%, 50% 46%, 100% 100%);
 }
-.envelope:not(.opened) button {
+.envelope button {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -407,63 +406,77 @@ dialog button,
   font-size: 34px;
   background: radial-gradient(circle, #72408d 30px, transparent 31px);
 }
-.envelope article {
-  position: absolute;
-  inset: auto 3% 0;
-  background: var(--white);
-  padding: 7%;
-  max-height: 80svh;
-  overflow: auto;
-  box-shadow: 1px 4px 16px #381e4b26;
-  visibility: hidden;
-  transform: scaleY(0.36);
-  transform-origin: bottom;
-  font: 500 clamp(22px, 2vw, 28px)/1.13 var(--pen);
+html:has(.birthdayLetter[open]) {
+  overflow: hidden;
 }
-.opened .flap {
+.letterPage:has(.birthdayLetter[open]) .flap {
   transform: rotateX(180deg);
   z-index: 0;
 }
-.opened article {
-  visibility: visible;
-  animation: unfold 0.68s 0.31s both ease-out;
+.letterPage:has(.birthdayLetter[open]) .envelope button {
+  opacity: 0;
+}
+.birthdayLetter {
+  width: min(92vw, 580px);
+  max-height: 84dvh;
+  padding: 0;
+  text-align: left;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--lilac) transparent;
+  box-shadow: 0 12px 52px #30173730;
+  animation: unfold 0.55s 0.32s both ease-out;
+}
+.birthdayLetter::backdrop {
+  background: #29153573;
+  animation: inkIn 0.55s 0.28s both;
+}
+.birthdayLetter button {
+  position: sticky;
+  float: right;
+  top: 6px;
+  margin: 6px;
+  color: #68418b;
+  background: var(--paper);
+  z-index: 1;
+}
+.birthdayLetter article {
+  padding: clamp(23px, 6vw, 45px);
+}
+.birthdayLetter h3,
+.birthdayLetter strong {
+  display: block;
+  color: #68418b;
+  font: 500 clamp(29px, 5vw, 36px)/1.13 var(--pen);
+}
+.birthdayLetter h3 {
+  margin-right: 30px;
+  text-wrap: balance;
+}
+.birthdayLetter p {
+  font: 500 clamp(22px, 3vw, 26px)/1.32 var(--pen);
+  margin: 0.95em 0;
+  animation: inkIn 0.42s both ease-out;
+}
+.birthdayLetter strong {
+  text-align: right;
 }
 @keyframes unfold {
-  0% {
-    z-index: 1;
-    transform: scaleY(0.36);
-  }
-  49% {
-    transform: translateY(-55%) scaleY(0.72);
-  }
-  100% {
-    transform: translateY(15%);
-    z-index: 4;
-  }
-}
-.opened article > * {
-  display: block;
-  animation: write 0.65s 0.65s both ease-out;
-  margin-bottom: 0.6em;
-  white-space: pre-line;
-}
-.opened article strong:last-child {
-  text-align: right;
-  margin: 0;
-  color: #774797;
-}
-@keyframes write {
   from {
-    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translateY(22vh) scale(0.6);
   }
   to {
-    clip-path: inset(0);
+    opacity: 1;
+    transform: none;
   }
 }
-.opened button {
-  z-index: 6;
-  top: -50%;
-  right: -3%;
+@keyframes inkIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .closing .frame {
   gap: 3vw;
@@ -586,19 +599,6 @@ dialog button,
   .envelope {
     width: min(80vw, 43svh);
   }
-  .opened article {
-    font-size: min(5.5vw, 3.3svh);
-    text-align: left;
-    transform-origin: center;
-    max-height: 73svh;
-  }
-  .opened {
-    transform: translateY(-10svh);
-  }
-  .opened button {
-    top: 0;
-    right: -7%;
-  }
   .cake {
     width: 98vw;
   }
@@ -621,10 +621,6 @@ dialog button,
   }
   .helper {
     transform: none !important;
-  }
-  .opened article {
-    z-index: 4;
-    transform: translateY(15%);
   }
 }
 .helper {
@@ -654,7 +650,7 @@ dialog button,
 .notes .line {
   margin-top: 8svh;
 }
-.envelope:not(.opened) button {
+.envelope button {
   background: radial-gradient(circle, #723e8e 30px, transparent 31px);
 }
 @media (max-aspect-ratio: 9/10) {
@@ -667,9 +663,6 @@ dialog button,
   }
   .notes .helper .stage {
     width: min(74vw, 31svh);
-  }
-  .letterPage .frame:has(.opened) .envelope {
-    translate: 0 -3svh;
   }
 }
 .helper .baseShade,
@@ -689,32 +682,13 @@ dialog button,
     background: var(--white);
   }
 }
-@media (max-aspect-ratio: 9/10) {
-  .letterPage .frame:has(.opened) .envelope {
-    translate: 0 -2svh;
-  }
-  .letterPage .frame:has(.opened) .stage {
-    transform: translateY(-6svh) scale(0.78);
-  }
-  .letterPage .stage {
-    transition: transform 0.65s ease-out;
-  }
-  .letterPage .frame:has(.opened) h2 + p {
-    visibility: hidden;
-  }
+.music svg {
+  color: #68418b;
 }
-@media (max-height: 690px) and (max-aspect-ratio: 9/10) {
-  .opened article {
-    font-size: min(5vw, 3svh);
-    max-height: 61svh;
-  }
-  .letterPage .frame:has(.opened) .envelope {
-    translate: 0 -6svh;
-  }
-}
-.music svg { color: #68418b; }
 @media (hover: hover) {
-  .music:hover svg { color: var(--ink); }
+  .music:hover svg {
+    color: var(--ink);
+  }
 }
 
 .blow span {
@@ -724,17 +698,24 @@ dialog button,
   font-size: 15px;
 }
 .wishPrompt.finishing {
-  animation: tuckAway .4s .78s ease-in both;
+  animation: tuckAway 0.4s 0.78s ease-in both;
 }
-.birthdayWish h2, .birthdayWish .date {
-  animation: revealWish .8s ease-out both;
+.birthdayWish h2,
+.birthdayWish .date {
+  animation: revealWish 0.8s ease-out both;
 }
 .birthdayWish .date {
-  animation-delay: .4s;
+  animation-delay: 0.4s;
 }
 @keyframes tuckAway {
-  to {opacity: 0; transform: translateY(6px)}
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 @keyframes revealWish {
-  from {opacity: 0; transform: translateY(12px)}
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
