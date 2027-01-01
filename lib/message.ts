@@ -1,19 +1,9 @@
-/**
- * Isi kartu ucapan.
- * Ubah teks di file ini saja — kartu ucapan akan ikut berubah.
- */
 export const greetingCard = {
-  coverTitle: "Happy Birthday",
-  coverHint: "Ketuk kartu untuk membuka",
-  insideTitle: "Untukmu",
-  /** Pesan di dalam kartu. Baris baru akan ditampilkan apa adanya. */
-  message: `Selamat ulang tahun, Sayang.
-
-Hari ini aku ingin kamu tahu betapa berartinya kamu.
-Terima kasih sudah hadir, tertawa, dan berjalan bersamaku.
-
-Semoga tahun barumu penuh hangat, tenang, dan hal-hal kecil yang membuatmu bahagia.
-
-Aku sayang kamu.`,
-  signature: "Dengan cinta",
-} as const;
+  insideTitle: "Annisa sayang,",
+  message: [
+    "Kalau boleh pilih satu momen untuk kuulang, aku pilih waktu kamu ketawa sampai lupa mau cerita apa.",
+    "Di umur barumu ini, semoga kamu punya banyak pagi yang ringan dan banyak alasan buat ketawa seperti itu lagi.",
+    "Aku mau ada di sana, menunggu kamu ingat kelanjutan ceritanya.",
+  ],
+  signature: "Wahyu",
+};

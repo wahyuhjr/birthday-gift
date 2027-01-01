@@ -1,22 +1,26 @@
-export type MemoryPhoto = {
-  /** Path under /public, for example `/photos/memory-01.jpg`. */
-  src: string;
-  /** Optional short caption shown under the photo. */
-  caption?: string;
-};
-
-/**
- * Photo memories for the editorial gallery.
- *
- * To swap in real photos:
- * 1. Put image files in `public/photos/` (JPG or WebP, around 720–1200px on the long side).
- * 2. Update `src` and `caption` below so they match those files.
- * 3. Add or remove entries freely — the gallery lays itself out from this list.
- */
-export const memoryPhotos: MemoryPhoto[] = [
-  { src: "/photos/memory-01.jpg", caption: "Kenangan 01" },
-  { src: "/photos/memory-02.jpg", caption: "Kenangan 02" },
-  { src: "/photos/memory-03.jpg", caption: "Kenangan 03" },
-  { src: "/photos/memory-04.jpg", caption: "Kenangan 04" },
-  { src: "/photos/memory-05.jpg", caption: "Kenangan 05" },
+export const memoryPhotos = [
+  {
+    src: "/photos/memory-01.jpg",
+    caption: "Pagi yang hampir kita lewatkan karena kesiangan.",
+  },
+  {
+    src: "/photos/memory-02.jpg",
+    caption: "Katamu, kapan-kapan kita ke sini berdua.",
+  },
+  {
+    src: "/photos/memory-03.jpg",
+    caption: "Bunga di pinggir jalan yang bikin kamu berhenti.",
+  },
+  {
+    src: "/photos/memory-04.jpg",
+    caption: "Kopi yang keburu dingin karena kita asyik cerita.",
+  },
+  {
+    src: "/photos/memory-05.jpg",
+    caption: "Salah belok, tapi malah jadi jalan favorit kita.",
+  },
+  {
+    src: "/photos/memory-06.jpg",
+    caption: "Jalan sore yang sengaja kita perpanjang.",
+  },
 ];

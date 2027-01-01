@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { useStill } from "./useStill";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
+  const reducedMotion = useStill();
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return;
 
     const lenis = new Lenis({
@@ -26,7 +27,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       cancelAnimationFrame(frame);
       lenis.destroy();
     };
-  }, []);
+  }, [reducedMotion]);
 
   return children;
 }

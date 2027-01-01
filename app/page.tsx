@@ -1,50 +1,22 @@
-import { GreetingCard } from "@/components/GreetingCard";
-import { Memories } from "@/components/Memories";
 import { MusicToggle } from "@/components/MusicToggle";
-import { Reveal } from "@/components/Reveal";
-import { birthday } from "@/lib/birthday";
-
+import { Intro, Gallery, Letter, Closing } from "@/components/Sections";
 export default function Home() {
   return (
-    <div className="min-h-dvh">
-      <header className="flex items-start justify-between px-5 pt-6 sm:px-10 lg:px-16">
-        <div>
-          <p className="text-[11px] tracking-[0.24em] text-[var(--accent)] uppercase">{birthday.dateLabel}</p>
-          <p className="mt-1 font-serif text-lg text-[var(--ink)]">{birthday.recipientName}</p>
-        </div>
-        <MusicToggle />
+    <>
+      <header className="flex items-center gap-3">
+        <svg width="40" height="38" viewBox="0 0 44 40" fill="#7A8F5A">
+          <path d="M4 36Q17 16 39 6Q26 19 4 36M13 25Q7 12 19 3Q21 16 13 25M22 17Q26 2 43 4Q35 14 22 17M17 24Q28 15 41 27Q27 29 17 24M11 31Q20 26 31 37Q20 38 11 31" />
+        </svg>
+        2 Januari
       </header>
-
+      <MusicToggle />
       <main>
-        <section id="awal" className="px-5 pt-20 pb-24 sm:px-10 sm:pt-28 sm:pb-32 lg:px-16">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-[11px] tracking-[0.24em] text-[var(--muted)] uppercase">{birthday.introEyebrow}</p>
-            <h1 className="mt-6 max-w-4xl font-serif text-[clamp(3.6rem,12vw,8.5rem)] leading-[0.86] tracking-[-0.03em] text-[var(--ink)]">
-              <Reveal>Happy</Reveal>
-              <Reveal delay={90}>Birthday</Reveal>
-            </h1>
-            <div className="mt-12 grid gap-8 border-t border-[var(--line)] pt-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)]">
-              <p className="max-w-md text-base leading-8 text-[var(--muted)] sm:text-lg">{birthday.introBody}</p>
-              <p className="max-w-sm text-sm leading-7 text-[var(--ink)] sm:justify-self-end sm:text-right">
-                {birthday.birthdayBody}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <Memories />
-        <GreetingCard />
-
-        <section id="penutup" className="px-5 pt-10 pb-24 sm:px-10 sm:pb-32 lg:px-16">
-          <div className="mx-auto max-w-6xl border-t border-[var(--line)] pt-12">
-            <p className="text-[11px] tracking-[0.24em] text-[var(--accent)] uppercase">{birthday.dateLabel}</p>
-            <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-[0.95] sm:text-6xl">
-              <Reveal>{birthday.closingTitle}</Reveal>
-            </h2>
-            <p className="mt-6 max-w-md text-base leading-8 text-[var(--muted)]">{birthday.closingBody}</p>
-          </div>
-        </section>
+        <Intro />
+        <Gallery />
+        <Gallery tags />
+        <Letter />
+        <Closing />
       </main>
-    </div>
+    </>
   );
 }

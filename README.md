@@ -1,96 +1,18 @@
-# Catatan Ulang Tahun
+# Pagi kecil untuk Annisa
 
-Halaman ulang tahun yang tenang, disusun seperti catatan editorial. Tanggalnya **2 Januari**. Isinya bisa diganti tanpa mengubah susunan halaman.
+Hadiah dari Wahyu untuk Annisa Putri Alamsyah, 2 Januari. Gulir untuk membangunkan panda dan menggantung foto. Coba colek pandanya, ketuk foto, buka amplop, lalu tiup lilin.
 
-## Menjalankan project
+## Menjalankan situs
 
-```bash
-npm install
-npm run dev
-```
+Gunakan Node.js 24 dan jalankan `npm ci`, lalu `npm run dev`. Buka http://localhost:3000. Untuk memeriksa versi produksi, jalankan `npm run lint`, `npm run build`, lalu `npm start`.
 
-Buka [http://localhost:3000](http://localhost:3000).
+## Sebelum dikirim ke Annisa
 
-Perintah lain:
+- **Foto** — Enam foto dari Unsplash hanya contoh. Ganti berkas `public/photos/memory-01.jpg` hingga `memory-06.jpg` dengan foto kalian. Atur alamat dan keterangan di `lib/photos.ts`. Bingkai menampilkan bagian tengah foto. Ketuk untuk melihat foto utuh.
+- **Hal kecil** — Ganti empat kalimat contoh di `lib/littleThings.ts` dengan kebiasaan Annisa yang kamu ingat.
+- **Surat** — Ubah sapaan, paragraf, dan tanda tangan Wahyu di `lib/message.ts`. Setiap entri dalam `message` muncul bergantian.
+- **Musik** — Ganti `public/audio/birthday-loop.wav` dengan rekaman yang boleh kamu gunakan. Jika namanya berbeda, ubah alamat di `lib/birthday.ts`. Gunakan `null` untuk menyembunyikan tombol. Musik baru diputar setelah tombol diketuk.
 
-```bash
-npm run build
-npm start
-npm run lint
-```
+## Animasi
 
-## Isi halaman
-
-1. **Awal** — nama, tanggal, dan judul besar “Happy Birthday”.
-2. **Kenangan** — foto beserta keterangan. Ketuk foto untuk melihatnya lebih dekat.
-3. **Kartu** — ketuk kartu untuk membaliknya. Pesan muncul baris demi baris.
-4. **Penutup** — satu kalimat penutup.
-
-Tombol **Musik** ada di kanan atas. Gulir dibuat halus, teks muncul per baris, dan foto bergeser sedikit saat digulir.
-
-## Library yang dipakai
-
-| Library | Fungsi |
-| --- | --- |
-| `next`, `react`, `react-dom` | Framework website dengan App Router. |
-| `lenis` | Gulir yang halus. |
-| `howler` | Pemutar musik latar. |
-| `tailwindcss` | Styling. |
-| `@types/howler` | Tipe TypeScript untuk Howler. |
-
-Huruf judul memakai Fraunces, dan teks biasa memakai Outfit, keduanya lewat `next/font`.
-
-## Struktur folder
-
-```text
-app/                 Halaman dan layout Next.js
-components/          Gulir, musik, foto, dan kartu
-lib/photos.ts        Daftar foto kenangan (src + caption)
-lib/message.ts       Isi kartu ucapan
-lib/birthday.ts      Nama, tanggal, dan teks lain
-public/photos/       File foto
-public/audio/        Musik latar
-```
-
-## Mengganti foto kenangan
-
-Galeri membaca array di `lib/photos.ts`.
-
-1. Siapkan foto. Ukuran yang nyaman: sekitar 720–1200 px di sisi terpanjang, format JPG atau WebP.
-2. Salin file ke `public/photos/`. Nama file bebas, misalnya `pantai.jpg`.
-3. Buka `lib/photos.ts`, lalu ubah `src` dan `caption`:
-
-```ts
-export const memoryPhotos = [
-  { src: "/photos/pantai.jpg", caption: "Liburan pertama" },
-  { src: "/photos/hujan.jpg", caption: "Sore di kafe" },
-];
-```
-
-4. Hapus atau biarkan file placeholder `memory-01.jpg` sampai `memory-05.jpg`.
-5. Simpan, lalu refresh browser. Jumlah foto boleh ditambah atau dikurangi.
-
-Placeholder saat ini hanya ilustrasi sementara, bertuliskan “Ganti dengan foto kalian”.
-
-## Mengganti pesan kartu ucapan
-
-Buka `lib/message.ts`. File itu satu-satunya tempat untuk teks kartu:
-
-- `coverTitle` — tulisan di depan kartu
-- `coverHint` — petunjuk untuk membuka
-- `insideTitle` — judul di dalam kartu
-- `message` — pesan pribadi, boleh beberapa paragraf
-- `signature` — penutup, misalnya “Dengan cinta”
-
-Setelah disimpan, kartu akan memakai isi yang baru.
-
-## Mengganti teks lain dan musik
-
-- Nama, tanggal, dan kalimat penutup ada di `lib/birthday.ts`.
-- Musik demo ada di `public/audio/birthday-loop.wav`. Ganti file itu, atau ubah `birthdayMusicSrc` di `lib/birthday.ts`. Isi `null` jika musik belum siap.
-
-## Aksesibilitas
-
-- Foto dan kartu bisa dibuka dengan keyboard.
-- Tombol musik memberi tahu statusnya lewat `aria-pressed`.
-- Jika perangkat meminta `prefers-reduced-motion`, gulir tidak dihaluskan, dan teks serta foto langsung tampil tanpa gerakan.
+`components/Sections.tsx` mengatur urutan cerita. `Stage.tsx` memuat adegan saat mendekati layar. `Scene.tsx`, `Clay.tsx`, dan `Panda.tsx` mengatur kamera, bahan, dan gerak panda. Saat pengurangan gerakan aktif atau WebGL 2 tidak tersedia, situs memakai gambar diam di `public/*.webp`. Foto, surat, dan lilin tetap bisa diketuk.
