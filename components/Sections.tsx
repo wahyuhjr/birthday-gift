@@ -25,18 +25,18 @@ export function Intro() {
     <section ref={ref} className="opening">
       <div className="frame">
         <div className="introText">
-          <div className="dedication">Untuk Annisa Putri Alamsyah</div>
+          <div className="dedication">For Annisa Putri Alamsyah</div>
           <h1>
-            Selamat
+            Happy
             <br />
-            ulang tahun,
+            Birthday,
             <br />
             <em>Annisa</em>
             <svg viewBox="0 0 65 62" aria-hidden="true">
               <path
                 d="M27 56C18 47 -5 20 7 11Q18 3 29 25C38 -8 67 0 57 22Q51 35 24 56"
                 fill="none"
-                stroke="#df9182"
+                stroke="#aa72c9"
                 strokeWidth="4.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -64,8 +64,8 @@ export function Intro() {
         >
           <span>↓</span>{" "}
           {still || awake
-            ? "Lihat cerita kita"
-            : "Gulir untuk membangunkan panda"}
+            ? "Our story"
+            : "Scroll to wake the panda"}
         </button>
       </div>
     </section>
@@ -99,18 +99,18 @@ export function Gallery({ tags = false }: { tags?: boolean }) {
         <h2>
           {tags ? (
             <>
-              Hal kecil <em>tentang kamu</em>
+              Little things <em>about you</em>
             </>
           ) : (
             <>
-              Cerita <em>kita</em>
+              Our <em>story</em>
             </>
           )}
         </h2>
         <p>
           {tags
-            ? "Empat hal yang diam-diam kuhafal."
-            : "Ketuk fotonya untuk membaca ceritaku."}
+            ? "Four things I know by heart."
+            : "Tap a photo to read my note."}
         </p>
         <div className="line">
           {items.map((_, i) => (
@@ -141,11 +141,11 @@ export function Letter() {
       <div className="frame">
         <div>
           <h2>
-            Sepucuk surat
+            A letter
             <br />
-            <em>untukmu</em>
+            <em>for you</em>
           </h2>
-          <p>Ketuk hati di amplopnya, ya.</p>
+          <p>Tap the heart to open it.</p>
           <Stage progress={progress} kind="letter" />
         </div>
         <GreetingCard progress={progress} />
@@ -169,20 +169,20 @@ export function Closing() {
           {out ? (
             <>
               <h2>
-                Selamat ulang tahun, sayang.
+                Happy birthday, my love.
                 <br />
-                <em>Aku sayang kamu.</em>
+                <em>I love you.</em>
               </h2>
-              <p className="date">2 Januari</p>
+              <p className="date">January 2</p>
             </>
           ) : (
             <>
               <h2>
-                Satu <em>harapan</em>
+                Make a <em>wish</em>
               </h2>
-              <p>Pejamkan mata sebentar. Sudah siap?</p>
+              <p>Close your eyes for a moment. Ready?</p>
               <button className="blow" onClick={() => set(true)}>
-                Tiup lilin bersama
+                Blow out the candles together
               </button>
             </>
           )}

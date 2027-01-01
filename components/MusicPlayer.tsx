@@ -30,7 +30,7 @@ export function MusicPlayer() {
   }, []);
 
   const { title, artist, url } = birthdaySong;
-  const action = failed ? "Coba lagi" : playing ? "Jeda" : "Putar";
+  const action = failed ? "Try again" : playing ? "Pause" : "Play";
   function toggle() {
     const player = audio.current!;
     if (!player.paused) return player.pause();
@@ -56,7 +56,7 @@ export function MusicPlayer() {
         type="button"
         ref={control}
         className="music flex items-center gap-2"
-        aria-label={`${action} lagu ${title} dari ${artist}`}
+        aria-label={`${action} ${title} by ${artist}`}
         onClick={toggle}
       >
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">

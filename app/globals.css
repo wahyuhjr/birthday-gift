@@ -1,10 +1,10 @@
 @import "tailwindcss";
 :root {
-  --paper: #f4eee3;
-  --white: #fbf8f2;
-  --ink: #1e1b18;
-  --green: #7a8f5a;
-  --peach: #e8a598;
+  --paper: #f2ebfb;
+  --white: #fffbfa;
+  --ink: #30203d;
+  --violet: #8a60ae;
+  --lilac: #c39fe2;
   --pen: Caveat, cursive;
 }
 body {
@@ -28,7 +28,7 @@ button {
   cursor: pointer;
 }
 button:focus-visible, .music:focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--violet);
   outline-offset: 4px;
 }
 header,
@@ -51,12 +51,12 @@ header {
   font-size: 14px;
   padding: 0 19px;
   background: var(--white);
-  border: 1px solid #39291233;
+  border: 1px solid #49265e33;
   border-radius: 40px;
 }
 .music:hover,
 .blow {
-  background: #586d41;
+  background: #68418b;
   color: white;
 }
 section {
@@ -75,7 +75,7 @@ section {
   height: 188svh;
 }
 .opening .frame {
-  background: radial-gradient(ellipse at 40% 35%, #fffbef88, transparent 73%);
+  background: radial-gradient(ellipse at 40% 35%, #fffaf1aa, transparent 73%);
 }
 .introText {
   position: absolute;
@@ -89,7 +89,7 @@ section {
   font-weight: 650;
   letter-spacing: 0.19em;
   font-size: clamp(11px, 1vw, 16px);
-  color: #566843;
+  color: #70498b;
 }
 .dedication {
   display: flex;
@@ -101,7 +101,7 @@ section {
   content: "";
   width: 3vw;
   height: 1px;
-  background: var(--green);
+  background: var(--violet);
 }
 h1,
 h2 {
@@ -114,7 +114,7 @@ h2 {
     "opsz" 55;
 }
 em {
-  color: #6c8350;
+  color: #8050a5;
   font-weight: 475;
 }
 h1 em {
@@ -132,12 +132,12 @@ h1 svg {
   left: 8vw;
   bottom: 7vh;
   font-size: 15px;
-  color: #534d43;
+  color: #544361;
 }
 .scroll span {
   width: 42px;
   height: 46px;
-  border: 1px solid #928d78;
+  border: 1px solid #9f88b3;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -168,8 +168,8 @@ h1 svg {
   height: 18%;
   background: radial-gradient(
     ellipse closest-side,
-    #73583159,
-    #8263391a 74%,
+    #51306459,
+    #7c4b951a 74%,
     transparent
   );
   filter: blur(6px);
@@ -200,7 +200,7 @@ h1 svg {
   left: 30%;
   font: 500 2.5vw var(--pen);
   transform: rotate(-28deg);
-  color: #665949;
+  color: #715283;
   opacity: var(--sleep);
 }
 .zzz b {
@@ -219,11 +219,11 @@ h2 {
 }
 h2 + p {
   margin-top: 18px;
-  color: #5b5348;
+  color: #62516b;
 }
 .gallery {
   height: 310svh;
-  background: #e6e6d4;
+  background: #e4d8f3;
 }
 .notes {
   background: var(--paper);
@@ -248,7 +248,7 @@ h2 + p {
   position: absolute;
   inset: -4px -3% auto;
   height: 12px;
-  border-bottom: 2px solid #8c7454;
+  border-bottom: 2px solid #887196;
   border-radius: 0 0 50% 50%;
 }
 .line:after {
@@ -259,9 +259,9 @@ h2 + p {
   border-style: solid;
   border-width: 0 18px;
   border-image: repeating-linear-gradient(
-      #94a36c 0 76px,
-      #73814e 76px 80px,
-      #b2bc88 80px 84px
+      #92a58c 0 76px,
+      #70836b 76px 80px,
+      #bccdb1 80px 84px
     )
     18;
 }
@@ -269,7 +269,7 @@ h2 + p {
   position: relative;
   padding: 7% 7% 21%;
   background: var(--white);
-  box-shadow: 1px 5px 11px #52391221;
+  box-shadow: 1px 5px 11px #4f285b21;
 }
 .memory:before {
   content: "";
@@ -280,7 +280,7 @@ h2 + p {
   background: #cda67c;
   top: -13px;
   border-radius: 2px;
-  box-shadow: 2px 2px 3px #32220c66;
+  box-shadow: 2px 2px 3px #38204466;
   transform: rotate(5deg);
 }
 .memory > button,
@@ -308,7 +308,7 @@ dialog {
   }
 }
 dialog::backdrop {
-  background: #211a14b0;
+  background: #201329b0;
 }
 dialog img {
   max-height: 64svh;
@@ -342,7 +342,7 @@ dialog button,
   place-items: center;
 }
 .notes .memory:nth-child(2) {
-  background: #f2bfb3;
+  background: #d9bdec;
 }
 .helper {
   position: absolute;
@@ -350,7 +350,7 @@ dialog button,
   width: min(38svh, 38vw);
 }
 .letterPage {
-  background: #f3dbce;
+  background: #e9dcf7;
   height: 195svh;
 }
 .letterPage .frame,
@@ -364,8 +364,8 @@ dialog button,
   width: min(39vw, 460px);
   aspect-ratio: 1.55;
   position: relative;
-  background: #b97668;
-  box-shadow: 1px 15px 26px #60392022;
+  background: #8c64aa;
+  box-shadow: 1px 15px 26px #44275622;
 }
 .flap,
 .pocket {
@@ -373,7 +373,7 @@ dialog button,
   inset: 0;
 }
 .flap {
-  background: #e49b8d;
+  background: #b58ad7;
   clip-path: polygon(0 0, 100% 0, 50% 65%);
   transform-origin: top;
   transition:
@@ -382,7 +382,7 @@ dialog button,
   z-index: 3;
 }
 .pocket {
-  background: var(--peach);
+  background: var(--lilac);
   clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
   z-index: 2;
 }
@@ -390,7 +390,7 @@ dialog button,
   content: "";
   position: absolute;
   inset: 0;
-  background: #f2b4a6;
+  background: #d2b3eb;
   clip-path: polygon(0 100%, 50% 46%, 100% 100%);
 }
 .envelope:not(.opened) button {
@@ -398,9 +398,9 @@ dialog button,
   inset: 0;
   width: 100%;
   z-index: 4;
-  color: #fff5ea;
+  color: #fff8ff;
   font-size: 34px;
-  background: radial-gradient(circle, #b85f50 30px, transparent 31px);
+  background: radial-gradient(circle, #72408d 30px, transparent 31px);
 }
 .envelope article {
   position: absolute;
@@ -409,7 +409,7 @@ dialog button,
   padding: 7%;
   max-height: 80svh;
   overflow: auto;
-  box-shadow: 1px 4px 16px #43221426;
+  box-shadow: 1px 4px 16px #381e4b26;
   visibility: hidden;
   transform: scaleY(0.36);
   transform-origin: bottom;
@@ -445,7 +445,7 @@ dialog button,
 .opened article strong:last-child {
   text-align: right;
   margin: 0;
-  color: #925443;
+  color: #774797;
 }
 @keyframes write {
   from {
@@ -642,7 +642,7 @@ dialog button,
   margin-top: 8svh;
 }
 .envelope:not(.opened) button {
-  background: radial-gradient(circle, #ad5749 30px, transparent 31px);
+  background: radial-gradient(circle, #723e8e 30px, transparent 31px);
 }
 @media (max-aspect-ratio: 9/10) {
   .helper {
@@ -699,7 +699,7 @@ dialog button,
     translate: 0 -6svh;
   }
 }
-.music svg { color: #586d41; }
+.music svg { color: #68418b; }
 @media (hover: hover) {
   .music:hover svg { color: var(--ink); }
 }

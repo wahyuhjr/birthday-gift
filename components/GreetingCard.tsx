@@ -60,7 +60,7 @@ export function GreetingCard({ progress }: { progress: MotionValue<number> }) {
       <div className="pocket" />
       <button
         aria-expanded={open}
-        aria-label={open ? "Tutup surat" : "Buka surat"}
+        aria-label={open ? "Close letter" : "Open letter"}
         onClick={() => set(!open)}
       >
         {open ? "×" : "♥"}

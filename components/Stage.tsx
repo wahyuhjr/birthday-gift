@@ -121,7 +121,7 @@ export function Stage({
       )}
       {!still && supported && (
         <button
-          aria-label="Colek panda"
+          aria-label="Boop the panda"
           className="boop"
           onClick={() => {
             const now = performance.now();
@@ -132,7 +132,7 @@ export function Stage({
       {blow && !out && (
         <button
           className="flame"
-          aria-label="Tiup lilin di kue"
+          aria-label="Blow out the candles"
           onClick={blow}
         />
       )}

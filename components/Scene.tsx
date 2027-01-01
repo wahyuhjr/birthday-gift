@@ -2,7 +2,7 @@ import { Canvas } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import { PCFShadowMap } from "three";
 import { Panda } from "./Panda";
-import { Lump, buildSet, white, peach, clay, green } from "./Clay";
+import { Lump, buildSet, white, lilac, clay, green } from "./Clay";
 import type { Act } from "./Stage";
 
 const set = buildSet();
@@ -15,7 +15,7 @@ function Cake({ out }: { out: boolean }) {
         radius={0.28}
         position-y={0.36}
         castShadow
-        material={clay(peach)}
+        material={clay(lilac)}
       />
       <Lump c={white} p={[0, 0.64, 0]} s={[0.72, 0.163, 0.687]} />
       {Array.from({ length: 9 }, (_, i) => (
@@ -28,7 +28,7 @@ function Cake({ out }: { out: boolean }) {
       ))}
       {[-1, 1].map((d) => (
         <group key={d} position-x={d * 0.208}>
-          <mesh position-y={1} material={clay(d === 1 ? peach : green)}>
+          <mesh position-y={1} material={clay(d === 1 ? lilac : green)}>
             <cylinderGeometry args={[0.056, 0.056, 0.61]} />
           </mesh>
           <mesh position-y={1.338}>

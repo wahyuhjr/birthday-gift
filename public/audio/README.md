@@ -1,1 +1,1 @@
-Musik aktif menggunakan stuck.mp3. Pengaturan lagu ada di lib/birthday.ts.
+The active track is stuck.mp3. Set its title, artist, and path in lib/birthday.ts.

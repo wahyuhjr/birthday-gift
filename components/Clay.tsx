@@ -1,10 +1,10 @@
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-export const ink = "#312d2b",
-  white = "#fff9ef",
-  peach = "#e89584",
-  green = "#829958";
+export const ink = "#302a35",
+  white = "#fffaff",
+  lilac = "#b182df",
+  green = "#839e7e";
 export type Point = [number, number, number];
 const grain = new Uint8Array(256 * 256);
 for (let i = 0; i < grain.length; i++) {
@@ -145,8 +145,8 @@ export function buildSet() {
     g.computeVertexNormals();
     add(g, c, [x, y, z], [0, 0, a], [l, l, l]);
   }
-  const light = "#adbb77",
-    dark = "#617945";
+  const light = "#afc59e",
+    dark = "#526f5b";
   function bamboo(x: number, z: number, h: number, a: number, width: number) {
     const steps = Math.ceil(h / 1.18),
       len = h / steps;
@@ -157,7 +157,7 @@ export function buildSet() {
       const y = j * len;
       add(
         new T.CylinderGeometry(width * 0.94, width, len, 20),
-        j % 2 ? green : "#93a766",
+        j % 2 ? green : "#97af8a",
         at(y + len / 2),
         [0, 0, a],
       );
@@ -195,8 +195,8 @@ export function buildSet() {
       }
     }
   }
-  lump("#c4af8d", [0, -0.15, 0], [3.03, 0.32, 1.96]);
-  lump("#afba7b", [0, -0.015, 0], [3.02, 0.29, 1.98]);
+  lump("#b2a1bd", [0, -0.15, 0], [3.03, 0.32, 1.96]);
+  lump("#b7c6a0", [0, -0.015, 0], [3.02, 0.29, 1.98]);
   bamboo(-1.65, -0.82, 3.53, 0.135, 0.136);
   bamboo(-2.24, -0.36, 2.65, 0.12, 0.104);
   bamboo(1.62, -0.96, 4.39, -0.075, 0.154);
@@ -232,7 +232,7 @@ export function buildSet() {
       [green, light, dark, green, dark][i],
     );
   add(new T.CylinderGeometry(0.012, 0.012, 0.4), ink, [1.22, 4.29, -0.48]);
-  lump(peach, [1.22, 3.72, -0.48], [0.36, 0.39, 0.36]);
+  lump(lilac, [1.22, 3.72, -0.48], [0.36, 0.39, 0.36]);
   for (let j = -4; j <= 4; j++)
     add(
       new T.TorusGeometry(
@@ -241,7 +241,7 @@ export function buildSet() {
         6,
         32,
       ),
-      "#f5ad98",
+      "#d4adfd",
       [1.22, 3.72 + j * 0.076, -0.48],
       [Math.PI / 2, 0, 0],
     );
@@ -251,13 +251,13 @@ export function buildSet() {
       3.72 + d * 0.385,
       -0.48,
     ]);
-  add(new T.CylinderGeometry(0.022, 0.054, 0.21), peach, [1.22, 3.21, -0.48]);
+  add(new T.CylinderGeometry(0.022, 0.054, 0.21), lilac, [1.22, 3.21, -0.48]);
   for (const d of [-1, 1]) {
     for (let j = 0; j < 5; j++) {
       const x = d * (1.67 + 0.21 * j),
         z = 0.36 + 0.48 * Math.cos(j);
       lump(
-        j % 2 ? "#b3b480" : green,
+        j % 2 ? "#b4c398" : green,
         [x, 0.19, z],
         [0.4, 0.24 + 0.08 * Math.sin(j), 0.4],
       );
@@ -287,7 +287,7 @@ export function buildSet() {
       for (let i = 0; i < 5; i++) {
         const a = i * 1.257;
         lump(
-          j === 1 ? peach : white,
+          j === 1 ? lilac : white,
           [x - 0.082 * Math.sin(a), y + 0.082 * Math.cos(a), z],
           [0.066, 0.092, 0.05],
           a,

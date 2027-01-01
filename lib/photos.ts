@@ -1,26 +1,26 @@
 export const memoryPhotos = [
   {
     src: "/photos/memory-01.jpg",
-    caption: "Pagi yang hampir kita lewatkan karena kesiangan.",
+    caption: "The sunrise we almost slept through.",
   },
   {
     src: "/photos/memory-02.jpg",
-    caption: "Katamu, kapan-kapan kita ke sini berdua.",
+    caption: "You said, “Let’s go there together someday.”",
   },
   {
     src: "/photos/memory-03.jpg",
-    caption: "Bunga di pinggir jalan yang bikin kamu berhenti.",
+    caption: "The flowers that made you stop by the roadside.",
   },
   {
     src: "/photos/memory-04.jpg",
-    caption: "Kopi yang keburu dingin karena kita asyik cerita.",
+    caption: "Our coffee went cold while we talked.",
   },
   {
     src: "/photos/memory-05.jpg",
-    caption: "Salah belok, tapi malah jadi jalan favorit kita.",
+    caption: "One wrong turn led us to our favorite road.",
   },
   {
     src: "/photos/memory-06.jpg",
-    caption: "Jalan sore yang sengaja kita perpanjang.",
+    caption: "The evening we took the long way home on purpose.",
   },
 ];

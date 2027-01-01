@@ -47,7 +47,7 @@ export function Memory({
       ) : (
         <>
           <button
-            aria-label={"Lihat foto " + (index + 1)}
+            aria-label={"View photo " + (index + 1)}
             onClick={() => modal.current?.showModal()}
           >
             <Image
@@ -63,7 +63,7 @@ export function Memory({
             ref={modal}
             onClick={() => modal.current?.close()}
           >
-            <button aria-label="Tutup foto">×</button>
+            <button aria-label="Close photo">×</button>
             <Image
               unoptimized
               src={photo.src}

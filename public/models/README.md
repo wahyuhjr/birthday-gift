@@ -1,1 +1,1 @@
-Letakkan model 3D (`.glb` atau `.gltf`) di folder ini, lalu muat dengan `useGLTF` dari `@react-three/drei`.
+Optional 3D models (.glb or .gltf) can be loaded with useGLTF from @react-three/drei. The panda is built procedurally.

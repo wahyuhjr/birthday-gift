@@ -1,6 +1,6 @@
 export const littleThings = [
-  "Caramu bilang “sebentar” sebelum cerita panjang sekali.",
-  "Kamu selalu menyisakan suapan paling enak buat terakhir.",
-  "Matamu ikut senyum duluan sebelum kamu tertawa.",
-  "Pesan “udah sampai?” yang selalu kutunggu.",
+  "You say “just a second” before telling me the longest story.",
+  "You always save the best bite for last.",
+  "Your eyes start smiling before you laugh.",
+  "That “Home safe?” text I always look forward to.",
 ];

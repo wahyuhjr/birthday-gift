@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as T from "three";
 import { RoundedBox } from "@react-three/drei";
-import { ink, white, peach, Lump, Stroke, clay } from "./Clay";
+import { ink, white, lilac, Lump, Stroke, clay } from "./Clay";
 import type { Act } from "./Stage";
 
 const sign = document.createElement("canvas");
@@ -13,9 +13,9 @@ ctx.fillStyle = white;
 ctx.fillRect(0, 0, 768, 260);
 ctx.fillStyle = ink;
 ctx.textAlign = "center";
-ctx.font = "bold 75px Georgia";
-ctx.fillText("Selamat ulang", 384, 106);
-ctx.fillText("tahun, Annisa.", 384, 198);
+ctx.font = "bold 72px Georgia";
+ctx.fillText("Happy birthday,", 384, 106);
+ctx.fillText("Annisa!", 384, 198);
 const paper = new T.CanvasTexture(sign);
 paper.colorSpace = T.SRGBColorSpace;
 
@@ -89,7 +89,7 @@ function Scarf() {
   return (
     <group position={[0, 1.37, 0.07]}>
       <Lump
-        c={peach}
+        c={lilac}
         p={[0, 0, 0]}
         s={[0.969, 0.239, 0.92]}
         r={[0, 0, -0.08]}
@@ -98,7 +98,7 @@ function Scarf() {
         <RoundedBox
           args={[0.35, 0.72, 0.145]}
           radius={0.067}
-          material={clay(peach)}
+          material={clay(lilac)}
           castShadow
         />
         {[-1, 1].map((d) => (
@@ -125,7 +125,7 @@ function Scarf() {
         {[-2, -1, 0, 1, 2].map((i) => (
           <Lump
             key={i}
-            c={peach}
+            c={lilac}
             p={[i * 0.062, -0.373, 0]}
             s={[0.03, 0.09, 0.043]}
           />

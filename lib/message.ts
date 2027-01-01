@@ -1,9 +1,9 @@
 export const greetingCard = {
-  insideTitle: "Annisa sayang,",
+  insideTitle: "My dearest Annisa,",
   message: [
-    "Kalau boleh pilih satu momen untuk kuulang, aku pilih waktu kamu ketawa sampai lupa mau cerita apa.",
-    "Di umur barumu ini, semoga kamu punya banyak pagi yang ringan dan banyak alasan buat ketawa seperti itu lagi.",
-    "Aku mau ada di sana, menunggu kamu ingat kelanjutan ceritanya.",
+    "If I could relive one moment, I’d pick the time you laughed so hard you forgot what you were telling me.",
+    "I hope this year brings you slow, easy mornings and plenty of reasons to laugh like that again.",
+    "I’ll be right there, waiting for you to remember the rest of the story.",
   ],
   signature: "Wahyu",
 };
