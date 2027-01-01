@@ -1,1 +1,1 @@
-Rekaman demo lama tidak diputar di situs. Tautan Spotify ada di lib/birthday.ts.
+Musik aktif menggunakan stuck.mp3. Pengaturan lagu ada di lib/birthday.ts.

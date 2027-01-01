@@ -1,4 +1,4 @@
-import { MusicLink } from "@/components/MusicLink";
+import { MusicPlayer } from "@/components/MusicPlayer";
 import { Intro, Gallery, Letter, Closing } from "@/components/Sections";
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
         </svg>
         2 Januari
       </header>
-      <MusicLink />
+      <MusicPlayer />
       <main>
         <Intro />
         <Gallery />
