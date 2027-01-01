@@ -11,7 +11,7 @@ Gunakan Node.js 24 dan jalankan `npm ci`, lalu `npm run dev`. Buka http://localh
 - **Foto** — Enam foto dari Unsplash hanya contoh. Ganti berkas `public/photos/memory-01.jpg` hingga `memory-06.jpg` dengan foto kalian. Atur alamat dan keterangan di `lib/photos.ts`. Bingkai menampilkan bagian tengah foto. Ketuk untuk melihat foto utuh.
 - **Hal kecil** — Ganti empat kalimat contoh di `lib/littleThings.ts` dengan kebiasaan Annisa yang kamu ingat.
 - **Surat** — Ubah sapaan, paragraf, dan tanda tangan Wahyu di `lib/message.ts`. Setiap entri dalam `message` muncul bergantian.
-- **Musik** — Ganti `public/audio/birthday-loop.wav` dengan rekaman yang boleh kamu gunakan. Jika namanya berbeda, ubah alamat di `lib/birthday.ts`. Gunakan `null` untuk menyembunyikan tombol. Musik baru diputar setelah tombol diketuk.
+- **Musik** — Tombol “Buka Spotify” membuka “Stuck” dari LANY di Spotify. Ubah judul, artis, dan tautan di `lib/birthday.ts`. Pemutaran dikendalikan lewat Spotify.
 
 ## Animasi
 

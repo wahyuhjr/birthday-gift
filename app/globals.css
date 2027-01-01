@@ -27,7 +27,7 @@ body:after {
 button {
   cursor: pointer;
 }
-button:focus-visible {
+button:focus-visible, .music:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 4px;
 }
@@ -54,7 +54,6 @@ header {
   border: 1px solid #39291233;
   border-radius: 40px;
 }
-.music[aria-pressed="true"],
 .music:hover,
 .blow {
   background: #586d41;
@@ -672,7 +671,7 @@ dialog button,
   left: 18%;
 }
 @media (hover: none) {
-  .music:not([aria-pressed="true"]):hover {
+  .music:hover {
     color: var(--ink);
     background: var(--white);
   }
@@ -699,4 +698,8 @@ dialog button,
   .letterPage .frame:has(.opened) .envelope {
     translate: 0 -6svh;
   }
+}
+.music svg { color: #586d41; }
+@media (hover: hover) {
+  .music:hover svg { color: var(--ink); }
 }
